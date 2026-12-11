@@ -7,6 +7,14 @@ from typing import TYPE_CHECKING
 
 import pptx.exc as exceptions
 from pptx.api import Presentation
+from pptx.assembly import (
+    AssemblyReport,
+    DeliveredPage,
+    LinkFailure,
+    RejectedPage,
+    SourceProblem,
+    assemble_presentation,
+)
 from pptx.opc.constants import CONTENT_TYPE as CT
 from pptx.opc.package import PartFactory
 from pptx.parts.chart import ChartPart
@@ -30,7 +38,15 @@ __version__ = "1.0.2"
 sys.modules["pptx.exceptions"] = exceptions
 del sys
 
-__all__ = ["Presentation"]
+__all__ = [
+    "AssemblyReport",
+    "DeliveredPage",
+    "LinkFailure",
+    "Presentation",
+    "RejectedPage",
+    "SourceProblem",
+    "assemble_presentation",
+]
 
 content_type_to_part_class_map: dict[str, type[Part]] = {
     CT.PML_PRESENTATION_MAIN: PresentationPart,

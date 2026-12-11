@@ -140,3 +140,42 @@ behavior is desired.
    .. attribute:: version
 
       *string* -- free-form version string
+
+
+Assembling a presentation from existing pages
+---------------------------------------------
+
+A new presentation can be composed from selected pages of one or more existing
+presentations with :func:`pptx.assemble_presentation`. Unlike
+:meth:`~pptx.slide.Slides.add_slide`, which only creates a fresh, empty slide based
+on a layout, assembly copies each selected page's actual content together with the
+layout, master, and theme it inherits from::
+
+    from pptx import assemble_presentation
+
+    report = assemble_presentation(
+        {"intro": "intro.pptx", "chapter-1": "chapter1.pptx"},
+        [("intro", 1), ("chapter-1", 3), ("chapter-1", 7)],
+        "combined.pptx",
+    )
+
+Each selection entry is a ``(source-name, page-number)`` pair; page numbers are
+1-based and refer to the page's position in that source. Pages are delivered in
+selection order.
+
+The returned :class:`~pptx.assembly.AssemblyReport` describes what was written:
+
+* :attr:`~pptx.assembly.AssemblyReport.delivered` -- pages written to the output
+* :attr:`~pptx.assembly.AssemblyReport.rejected` -- selected pages that could not be
+  restored, with the damaged member or reference and the reason
+* :attr:`~pptx.assembly.AssemblyReport.source_problems` -- sources that could not be
+  read at all, for example because their ZIP directory is unreadable
+* :attr:`~pptx.assembly.AssemblyReport.link_failures` -- click actions whose target
+  page could not be carried over
+
+A page is rejected only when the damage prevents that page from being restored; good
+pages from the same source file are still delivered. A page whose click action points
+at a page that was not selected (or was rejected) is still delivered, with that action
+removed and reported in ``link_failures``.
+
+.. autofunction:: pptx.assemble_presentation

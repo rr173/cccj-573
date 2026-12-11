@@ -514,6 +514,12 @@ class DescribePartFactory:
         SlidePart_ = class_mock(request, "pptx.opc.package.XmlPart")
         SlidePart_.load.return_value = part_
         partname = PackURI("/ppt/slides/slide7.xml")
+        prior_part_type = PartFactory.part_type_for[CT.PML_SLIDE]
+
+        def restore():
+            PartFactory.part_type_for[CT.PML_SLIDE] = prior_part_type
+
+        request.addfinalizer(restore)
         PartFactory.part_type_for[CT.PML_SLIDE] = SlidePart_
 
         part = PartFactory(partname, CT.PML_SLIDE, package_, b"blob")

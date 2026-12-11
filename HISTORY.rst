@@ -3,6 +3,13 @@
 Release History
 ---------------
 
+unreleased
+++++++++++
+
+- Add `pptx.assemble_presentation()` to compose a presentation from selected pages of
+  several source `.pptx` files, carrying each page's layout, master, theme, pictures,
+  and internal slide-jump links, and reporting pages or sources that cannot be restored.
+
 1.0.2 (2024-08-07)
 ++++++++++++++++++
 
